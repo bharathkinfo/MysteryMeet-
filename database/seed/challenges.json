@@ -1,0 +1,1219 @@
+[
+  {
+    "code": "LOGIC-001",
+    "title": "The Cipher Connection",
+    "description": "Two minds. Two halves of a secret. Decode the message together.",
+    "category": "logic",
+    "difficulty": "medium",
+    "level": 1,
+    "basePoints": 200,
+    "timeLimitSec": 900,
+    "verification": "split_answer",
+    "template": "number_cipher",
+    "params": {
+      "offset": 0
+    },
+    "hints": [
+      "Each number is a letter's position in the alphabet.",
+      "The word is something everyone at a meetup does."
+    ],
+    "active": true
+  },
+  {
+    "code": "LOGIC-002",
+    "title": "Caesar's Secret",
+    "description": "One of you has a scrambled word. The other knows how to unscramble it.",
+    "category": "logic",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 420,
+    "verification": "split_answer",
+    "template": "caesar_secret",
+    "params": {
+      "minShift": 1,
+      "maxShift": 3
+    },
+    "hints": [
+      "Move each letter backwards in the alphabet.",
+      "The answer is a tech word."
+    ],
+    "active": true
+  },
+  {
+    "code": "LOGIC-003",
+    "title": "Caesar's Deep Shift",
+    "description": "A bigger shift, a longer word. Only teamwork cracks it.",
+    "category": "logic",
+    "difficulty": "hard",
+    "level": 3,
+    "basePoints": 300,
+    "timeLimitSec": 900,
+    "verification": "split_answer",
+    "template": "caesar_secret",
+    "params": {
+      "minShift": 4,
+      "maxShift": 13
+    },
+    "hints": [
+      "Write the alphabet down and count back together.",
+      "Letters wrap around: A goes back to Z."
+    ],
+    "active": true
+  },
+  {
+    "code": "LOGIC-004",
+    "title": "Number Lock",
+    "description": "You have the digits. Your partner has the order. Open the lock.",
+    "category": "logic",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "number_lock",
+    "params": {
+      "digits": 4
+    },
+    "hints": [
+      "\"3rd\" means your partner's third digit."
+    ],
+    "active": true
+  },
+  {
+    "code": "LOGIC-005",
+    "title": "Signal in the Noise",
+    "description": "One partner has the signal. The other holds the key.",
+    "category": "logic",
+    "difficulty": "hard",
+    "level": 3,
+    "basePoints": 250,
+    "timeLimitSec": 900,
+    "verification": "split_answer",
+    "template": "number_cipher",
+    "params": {
+      "offset": 4
+    },
+    "hints": [
+      "The key does not start at 1.",
+      "Subtract the offset first, then find the letter."
+    ],
+    "active": true
+  },
+  {
+    "code": "LOGIC-006",
+    "title": "The Long Lock",
+    "description": "Six digits, one order, zero room for error.",
+    "category": "logic",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 200,
+    "timeLimitSec": 600,
+    "verification": "split_answer",
+    "template": "number_lock",
+    "params": {
+      "digits": 6
+    },
+    "hints": [
+      "Number your digits 1 to 6 before you start."
+    ],
+    "active": true
+  },
+  {
+    "code": "CODE-001",
+    "title": "Bitwise Basics",
+    "description": "Numbers on one screen, the operator on the other.",
+    "category": "coding",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 150,
+    "timeLimitSec": 480,
+    "verification": "split_answer",
+    "template": "bitwise_operator",
+    "params": {
+      "ops": [
+        "&",
+        "|"
+      ],
+      "max": 31
+    },
+    "hints": [
+      "Write both numbers in binary first.",
+      "AND keeps a 1 only where both have 1. OR keeps a 1 where either has 1."
+    ],
+    "active": true
+  },
+  {
+    "code": "CODE-002",
+    "title": "XOR Handshake",
+    "description": "Exclusive or, shifts and a lot of binary small talk.",
+    "category": "coding",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 200,
+    "timeLimitSec": 600,
+    "verification": "split_answer",
+    "template": "bitwise_operator",
+    "params": {
+      "ops": [
+        "^",
+        "<<",
+        ">>"
+      ],
+      "max": 63
+    },
+    "hints": [
+      "XOR gives 1 where the bits differ.",
+      "x << 1 doubles x; x >> 1 halves it (rounding down)."
+    ],
+    "active": true
+  },
+  {
+    "code": "CODE-003",
+    "title": "Loop Counter",
+    "description": "One has the loop, one has the values. Count together.",
+    "category": "coding",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 200,
+    "timeLimitSec": 600,
+    "verification": "split_answer",
+    "template": "loop_counter",
+    "params": {
+      "start": [
+        0,
+        5
+      ],
+      "end": [
+        20,
+        40
+      ],
+      "step": [
+        1,
+        3
+      ],
+      "mod": [
+        2,
+        5
+      ]
+    },
+    "hints": [
+      "List the values of i first, then check which are divisible by M."
+    ],
+    "active": true
+  },
+  {
+    "code": "CODE-004",
+    "title": "The Long Loop",
+    "description": "Bigger ranges, trickier steps. Trace it without a laptop.",
+    "category": "coding",
+    "difficulty": "hard",
+    "level": 3,
+    "basePoints": 300,
+    "timeLimitSec": 900,
+    "verification": "split_answer",
+    "template": "loop_counter",
+    "params": {
+      "start": [
+        1,
+        9
+      ],
+      "end": [
+        60,
+        120
+      ],
+      "step": [
+        2,
+        7
+      ],
+      "mod": [
+        3,
+        9
+      ]
+    },
+    "hints": [
+      "i only takes values start, start+step, start+2·step …",
+      "Look for the pattern instead of checking every value."
+    ],
+    "active": true
+  },
+  {
+    "code": "CODE-005",
+    "title": "Predict the Output",
+    "description": "One of you has the code, the other has the input.",
+    "category": "coding",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 200,
+    "timeLimitSec": 600,
+    "verification": "split_answer",
+    "template": "predict_output",
+    "params": {
+      "pool": "basic"
+    },
+    "hints": [
+      "Read the chain left to right: filter, then map, then reduce."
+    ],
+    "active": true
+  },
+  {
+    "code": "CODE-006",
+    "title": "The Missing Algorithm",
+    "description": "Find the pattern. Complete the sequence. Unlock the solution.",
+    "category": "coding",
+    "difficulty": "hard",
+    "level": 3,
+    "basePoints": 300,
+    "timeLimitSec": 1200,
+    "verification": "split_answer",
+    "template": "predict_output",
+    "params": {
+      "pool": "advanced",
+      "length": 6
+    },
+    "hints": [
+      "Write the array with its index under each value.",
+      "Work one method at a time and write down the result."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-001",
+    "title": "Founder Match: Linux",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created the Linux kernel?",
+    "options": [
+      {
+        "label": "Dennis Ritchie"
+      },
+      {
+        "label": "Ken Thompson"
+      },
+      {
+        "label": "Linus Torvalds"
+      },
+      {
+        "label": "Richard Stallman"
+      }
+    ],
+    "correctOption": 2,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-002",
+    "title": "Founder Match: Python",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created the Python programming language?",
+    "options": [
+      {
+        "label": "Guido van Rossum"
+      },
+      {
+        "label": "James Gosling"
+      },
+      {
+        "label": "Bjarne Stroustrup"
+      },
+      {
+        "label": "Larry Wall"
+      }
+    ],
+    "correctOption": 0,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-003",
+    "title": "Founder Match: Java",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who is known as the creator of Java?",
+    "options": [
+      {
+        "label": "Brendan Eich"
+      },
+      {
+        "label": "James Gosling"
+      },
+      {
+        "label": "Anders Hejlsberg"
+      },
+      {
+        "label": "Guido van Rossum"
+      }
+    ],
+    "correctOption": 1,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-004",
+    "title": "Founder Match: JavaScript",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created JavaScript?",
+    "options": [
+      {
+        "label": "Douglas Crockford"
+      },
+      {
+        "label": "Ryan Dahl"
+      },
+      {
+        "label": "John Resig"
+      },
+      {
+        "label": "Brendan Eich"
+      }
+    ],
+    "correctOption": 3,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-005",
+    "title": "Founder Match: Node.js",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created Node.js?",
+    "options": [
+      {
+        "label": "Ryan Dahl"
+      },
+      {
+        "label": "Brendan Eich"
+      },
+      {
+        "label": "TJ Holowaychuk"
+      },
+      {
+        "label": "Isaac Schlueter"
+      }
+    ],
+    "correctOption": 0,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-006",
+    "title": "Founder Match: C++",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created C++?",
+    "options": [
+      {
+        "label": "Dennis Ritchie"
+      },
+      {
+        "label": "Niklaus Wirth"
+      },
+      {
+        "label": "Bjarne Stroustrup"
+      },
+      {
+        "label": "James Gosling"
+      }
+    ],
+    "correctOption": 2,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-007",
+    "title": "Founder Match: C",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created the C programming language?",
+    "options": [
+      {
+        "label": "Ken Thompson"
+      },
+      {
+        "label": "Dennis Ritchie"
+      },
+      {
+        "label": "Bjarne Stroustrup"
+      },
+      {
+        "label": "Linus Torvalds"
+      }
+    ],
+    "correctOption": 1,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-008",
+    "title": "Founder Match: Git",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created Git?",
+    "options": [
+      {
+        "label": "Chris Wanstrath"
+      },
+      {
+        "label": "Tom Preston-Werner"
+      },
+      {
+        "label": "Guido van Rossum"
+      },
+      {
+        "label": "Linus Torvalds"
+      }
+    ],
+    "correctOption": 3,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-009",
+    "title": "Founder Match: The Web",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who invented the World Wide Web?",
+    "options": [
+      {
+        "label": "Tim Berners-Lee"
+      },
+      {
+        "label": "Vint Cerf"
+      },
+      {
+        "label": "Marc Andreessen"
+      },
+      {
+        "label": "Bill Gates"
+      }
+    ],
+    "correctOption": 0,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-010",
+    "title": "Founder Match: PHP",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created PHP?",
+    "options": [
+      {
+        "label": "Larry Wall"
+      },
+      {
+        "label": "Rasmus Lerdorf"
+      },
+      {
+        "label": "Yukihiro Matsumoto"
+      },
+      {
+        "label": "Guido van Rossum"
+      }
+    ],
+    "correctOption": 1,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-011",
+    "title": "Founder Match: Ruby",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created the Ruby programming language?",
+    "options": [
+      {
+        "label": "David Heinemeier Hansson"
+      },
+      {
+        "label": "Rasmus Lerdorf"
+      },
+      {
+        "label": "Yukihiro Matsumoto"
+      },
+      {
+        "label": "Larry Wall"
+      }
+    ],
+    "correctOption": 2,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-012",
+    "title": "Founder Match: Rails",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created Ruby on Rails?",
+    "options": [
+      {
+        "label": "Yukihiro Matsumoto"
+      },
+      {
+        "label": "Taylor Otwell"
+      },
+      {
+        "label": "Adrian Holovaty"
+      },
+      {
+        "label": "David Heinemeier Hansson"
+      }
+    ],
+    "correctOption": 3,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-013",
+    "title": "Founder Match: React",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created React while working at Facebook?",
+    "options": [
+      {
+        "label": "Jordan Walke"
+      },
+      {
+        "label": "Evan You"
+      },
+      {
+        "label": "Rich Harris"
+      },
+      {
+        "label": "Misko Hevery"
+      }
+    ],
+    "correctOption": 0,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-014",
+    "title": "Founder Match: Vue",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created Vue.js?",
+    "options": [
+      {
+        "label": "Jordan Walke"
+      },
+      {
+        "label": "Evan You"
+      },
+      {
+        "label": "Rich Harris"
+      },
+      {
+        "label": "Dan Abramov"
+      }
+    ],
+    "correctOption": 1,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-015",
+    "title": "Founder Match: Svelte",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created Svelte?",
+    "options": [
+      {
+        "label": "Evan You"
+      },
+      {
+        "label": "Ryan Carniato"
+      },
+      {
+        "label": "Rich Harris"
+      },
+      {
+        "label": "Misko Hevery"
+      }
+    ],
+    "correctOption": 2,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-016",
+    "title": "Founder Match: TypeScript",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who is the lead designer of TypeScript?",
+    "options": [
+      {
+        "label": "Brendan Eich"
+      },
+      {
+        "label": "Ryan Dahl"
+      },
+      {
+        "label": "Guido van Rossum"
+      },
+      {
+        "label": "Anders Hejlsberg"
+      }
+    ],
+    "correctOption": 3,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-017",
+    "title": "Founder Match: Swift",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created the Swift programming language at Apple?",
+    "options": [
+      {
+        "label": "Chris Lattner"
+      },
+      {
+        "label": "Craig Federighi"
+      },
+      {
+        "label": "Bjarne Stroustrup"
+      },
+      {
+        "label": "James Gosling"
+      }
+    ],
+    "correctOption": 0,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-018",
+    "title": "Founder Match: Docker",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who founded Docker?",
+    "options": [
+      {
+        "label": "Mitchell Hashimoto"
+      },
+      {
+        "label": "Solomon Hykes"
+      },
+      {
+        "label": "Kelsey Hightower"
+      },
+      {
+        "label": "Brendan Burns"
+      }
+    ],
+    "correctOption": 1,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-019",
+    "title": "Founder Match: Rust",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who started the Rust programming language?",
+    "options": [
+      {
+        "label": "Rob Pike"
+      },
+      {
+        "label": "Chris Lattner"
+      },
+      {
+        "label": "Graydon Hoare"
+      },
+      {
+        "label": "Bjarne Stroustrup"
+      }
+    ],
+    "correctOption": 2,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-020",
+    "title": "Founder Match: Kotlin",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Which company designed the Kotlin language?",
+    "options": [
+      {
+        "label": "Google"
+      },
+      {
+        "label": "Microsoft"
+      },
+      {
+        "label": "Oracle"
+      },
+      {
+        "label": "JetBrains"
+      }
+    ],
+    "correctOption": 3,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-021",
+    "title": "Founder Match: Flask",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created the Flask web framework?",
+    "options": [
+      {
+        "label": "Armin Ronacher"
+      },
+      {
+        "label": "Adrian Holovaty"
+      },
+      {
+        "label": "Kenneth Reitz"
+      },
+      {
+        "label": "Guido van Rossum"
+      }
+    ],
+    "correctOption": 0,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-022",
+    "title": "Founder Match: jQuery",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created jQuery?",
+    "options": [
+      {
+        "label": "Brendan Eich"
+      },
+      {
+        "label": "John Resig"
+      },
+      {
+        "label": "Douglas Crockford"
+      },
+      {
+        "label": "Ryan Dahl"
+      }
+    ],
+    "correctOption": 1,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-023",
+    "title": "Founder Match: Ubuntu",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who founded Ubuntu?",
+    "options": [
+      {
+        "label": "Ian Murdock"
+      },
+      {
+        "label": "Patrick Volkerding"
+      },
+      {
+        "label": "Mark Shuttleworth"
+      },
+      {
+        "label": "Linus Torvalds"
+      }
+    ],
+    "correctOption": 2,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-024",
+    "title": "Founder Match: Redis",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created Redis?",
+    "options": [
+      {
+        "label": "Michael Widenius"
+      },
+      {
+        "label": "Matt Mullenweg"
+      },
+      {
+        "label": "Eliot Horowitz"
+      },
+      {
+        "label": "Salvatore Sanfilippo"
+      }
+    ],
+    "correctOption": 3,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "TRIVIA-025",
+    "title": "Founder Match: Tailwind",
+    "description": "The question is on one phone, the answers on the other.",
+    "category": "trivia",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 150,
+    "timeLimitSec": 300,
+    "verification": "split_answer",
+    "template": "split_trivia",
+    "params": {},
+    "question": "Who created Tailwind CSS?",
+    "options": [
+      {
+        "label": "Adam Wathan"
+      },
+      {
+        "label": "Taylor Otwell"
+      },
+      {
+        "label": "Mark Otto"
+      },
+      {
+        "label": "Evan You"
+      }
+    ],
+    "correctOption": 0,
+    "hints": [
+      "Read the question out loud; your partner reads all four names."
+    ],
+    "active": true
+  },
+  {
+    "code": "PEOPLE-001",
+    "title": "Know Your Partner",
+    "description": "Ask the right question. Remember the answer.",
+    "category": "people",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "profile_answer",
+    "template": "profile_binder",
+    "params": {
+      "mode": "strongest_skill"
+    },
+    "hints": [
+      "Just ask: \"What are you best at?\""
+    ],
+    "active": true
+  },
+  {
+    "code": "PEOPLE-002",
+    "title": "Common Ground",
+    "description": "Discover the unexpected connections hiding in plain sight.",
+    "category": "people",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "profile_answer",
+    "template": "profile_binder",
+    "params": {
+      "mode": "shared_interest"
+    },
+    "hints": [
+      "Take turns naming things you are into until you find a match."
+    ],
+    "active": true
+  },
+  {
+    "code": "PEOPLE-003",
+    "title": "Why Are You Here?",
+    "description": "Everyone came for a reason. Find out theirs.",
+    "category": "people",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 100,
+    "timeLimitSec": 300,
+    "verification": "profile_answer",
+    "template": "profile_binder",
+    "params": {
+      "mode": "looking_for"
+    },
+    "hints": [
+      "Ask what a great outcome from today looks like for them."
+    ],
+    "active": true
+  },
+  {
+    "code": "CREATIVE-001",
+    "title": "Startup in 60 Seconds",
+    "description": "Two skills. One startup. One sentence.",
+    "category": "creative",
+    "difficulty": "hard",
+    "level": 3,
+    "basePoints": 300,
+    "timeLimitSec": 600,
+    "verification": "photo_proof",
+    "template": "creative_pitch",
+    "params": {
+      "mode": "startup_skills"
+    },
+    "hints": [
+      "Who is the customer, and what does each of your skills do for them?"
+    ],
+    "active": true
+  },
+  {
+    "code": "CREATIVE-002",
+    "title": "Build a Better Tomorrow",
+    "description": "Combine your ideas to solve a real-world problem in a new way.",
+    "category": "creative",
+    "difficulty": "easy",
+    "level": 1,
+    "basePoints": 150,
+    "timeLimitSec": 600,
+    "verification": "photo_proof",
+    "template": "creative_pitch",
+    "params": {
+      "mode": "problem_tech"
+    },
+    "hints": [
+      "Start with \"An app that…\""
+    ],
+    "active": true
+  },
+  {
+    "code": "CREATIVE-003",
+    "title": "Pitch Perfect",
+    "description": "Connect two wild ideas into one unforgettable pitch.",
+    "category": "creative",
+    "difficulty": "medium",
+    "level": 2,
+    "basePoints": 200,
+    "timeLimitSec": 600,
+    "verification": "photo_proof",
+    "template": "creative_pitch",
+    "params": {
+      "mode": "wild_ideas"
+    },
+    "hints": [
+      "What would happen if one object could do the other's job?"
+    ],
+    "active": true
+  }
+]

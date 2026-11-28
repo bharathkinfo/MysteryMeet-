@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Compass,
   Zap,
@@ -9,33 +8,32 @@ import {
   ShieldAlert,
   MonitorPlay,
   Lock,
-} from "lucide-react";
-import { useAuth } from "../../context/AuthContext";
-import { useSocket } from "../../hooks/useSocket";
+} from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { useGameState } from '../../context/GameContext';
+import { useSocket } from '../../hooks/useSocket';
+import IncomingInviteSheet from '../session/IncomingInviteSheet';
 
 const NAV_ITEMS = [
-  { to: "/discover", label: "Discover", Icon: Compass },
-  { to: "/challenges", label: "Challenges", Icon: Zap },
-  { to: "/leaderboard", label: "Ranks", Icon: Trophy },
-  { to: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
-  { to: "/profile", label: "Profile", Icon: User },
+  { to: '/discover', label: 'Discover', Icon: Compass },
+  { to: '/challenges', label: 'Challenges', Icon: Zap },
+  { to: '/leaderboard', label: 'Ranks', Icon: Trophy },
+  { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard },
+  { to: '/profile', label: 'Profile', Icon: User },
 ];
 
 export default function AppShell() {
-  const { user, eventCode, eventStatus, setEventStatus, points, logout } = useAuth();
+  const { user, eventCode, logout } = useAuth();
+  const { event, participant } = useGameState();
   const navigate = useNavigate();
+  const { transportMode } = useSocket();
 
-  const { subscribe, transportMode } = useSocket({ eventCode });
-
-  useEffect(() => {
-    return subscribe("event:status", (payload) => {
-      if (payload?.status) setEventStatus(payload.status);
-    });
-  }, [subscribe, setEventStatus]);
+  const eventStatus = event?.status || 'live';
+  const points = participant?.points ?? 0;
 
   const handleLogout = () => {
     logout();
-    navigate("/login", { replace: true });
+    navigate('/login', { replace: true });
   };
 
   return (
@@ -56,7 +54,7 @@ export default function AppShell() {
               className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 text-[10px]"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Live
+              {transportMode === 'websocket' ? 'Live' : transportMode}
             </span>
           </div>
 
@@ -98,18 +96,18 @@ export default function AppShell() {
           </div>
         </div>
 
-        {eventStatus !== "active" && (
+        {(eventStatus === 'frozen' || eventStatus === 'closed') && (
           <div
             className={`px-4 py-1.5 text-center text-xs font-medium flex items-center justify-center gap-1.5 ${
-              eventStatus === "frozen"
-                ? "bg-amber-500/20 text-amber-200 border-t border-amber-500/30"
-                : "bg-red-500/20 text-red-200 border-t border-red-500/30"
+              eventStatus === 'frozen'
+                ? 'bg-amber-500/20 text-amber-200 border-t border-amber-500/30'
+                : 'bg-red-500/20 text-red-200 border-t border-red-500/30'
             }`}
           >
             <Lock className="w-3.5 h-3.5" />
-            {eventStatus === "frozen"
-              ? "Leaderboard Frozen — Final judging in progress! New points are paused."
-              : "Event Closed — Thanks for playing MeetupVerse!"}
+            {eventStatus === 'frozen'
+              ? 'Leaderboard Frozen — Final judging in progress! New points are paused.'
+              : 'Event Closed — Thanks for playing MeetupVerse!'}
           </div>
         )}
       </header>
@@ -117,6 +115,8 @@ export default function AppShell() {
       <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-5 pb-24">
         <Outlet />
       </main>
+
+      <IncomingInviteSheet />
 
       <nav className="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur border-t border-slate-800">
         <div className="max-w-2xl mx-auto grid grid-cols-5 h-16">
@@ -127,8 +127,8 @@ export default function AppShell() {
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-0.5 text-[11px] transition ${
                   isActive
-                    ? "text-indigo-400 font-semibold"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? 'text-indigo-400 font-semibold'
+                    : 'text-slate-400 hover:text-slate-200'
                 }`
               }
             >

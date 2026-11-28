@@ -1,0 +1,17 @@
+export const SOCKET_EVENTS = Object.freeze({
+  INVITE_NEW: 'invite:new',
+  INVITE_TAKEN: 'invite:taken',
+  INVITE_EXPIRED: 'invite:expired',
+  SESSION_MATCHED: 'session:matched',
+  HANDSHAKE_PROGRESS: 'handshake:progress',
+  SESSION_STARTED: 'session:started',
+  SESSION_PARTNER_SUBMITTED: 'session:partnerSubmitted',
+  SESSION_PENDING_REVIEW: 'session:pendingReview',
+  SESSION_COMPLETED: 'session:completed',
+  SESSION_FAILED: 'session:failed',
+  LEADERBOARD_UPDATE: 'leaderboard:update',
+  EVENT_STATUS: 'event:status',
+  BADGE_UNLOCKED: 'badge:unlocked',
+  LEVEL_UP: 'level:up',
+  PRESENCE_PING: 'presence:ping',
+});

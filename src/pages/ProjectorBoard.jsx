@@ -1,63 +1,48 @@
-import { useCallback, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
-import { QRCodeSVG } from "qrcode.react";
-import { Trophy, Sparkles, Lock, ArrowLeft } from "lucide-react";
-import api, { USE_MOCKS } from "../services/api";
-import { useAuth } from "../context/AuthContext";
-import { useSocket } from "../hooks/useSocket";
-import { getAvatarObj } from "../data/mockData";
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { QRCodeSVG } from 'qrcode.react';
+import { ArrowLeft, Lock, Trophy } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useGameState } from '../context/GameContext';
+import { useSocket } from '../hooks/useSocket';
+import * as leaderboardService from '../services/leaderboardService';
+import { getAvatarObj } from '../utils/avatar';
 
 export default function ProjectorBoard() {
   const { code } = useParams();
-  const eventCode = (code || "TECH2026").toUpperCase();
-  const {
-    leaderboard,
-    setLeaderboard,
-    eventStatus,
-    setEventStatus,
-    ledger,
-  } = useAuth();
+  const eventCode = (code || 'TECH2026').toUpperCase();
+  const { isAuthenticated } = useAuth();
+  const { leaderboard: liveBoard, event } = useGameState();
+  const [rows, setRows] = useState([]);
+  const [status, setStatus] = useState(event?.status || 'live');
 
   const joinUrl = `${window.location.origin}/join/${eventCode}`;
 
   const fetchBoard = useCallback(async () => {
-    if (USE_MOCKS) return;
+    if (!isAuthenticated) return;
     try {
-      const { data } = await api.get(`/events/${eventCode}/leaderboard`);
-      if (Array.isArray(data?.leaderboard)) setLeaderboard(data.leaderboard);
-      if (data?.status) setEventStatus(data.status);
+      const data = await leaderboardService.getLeaderboard(eventCode);
+      setRows(data.top || []);
+      if (data.status) setStatus(data.status);
     } catch {
-      // Ignore transient poll errors
+      // Ignore transient errors
     }
-  }, [eventCode, setLeaderboard, setEventStatus]);
+  }, [eventCode, isAuthenticated]);
 
-  const { subscribe } = useSocket({
-    eventCode,
-    onPoll: fetchBoard,
-  });
+  useSocket({ onPoll: fetchBoard });
 
   useEffect(() => {
     fetchBoard();
   }, [fetchBoard]);
 
   useEffect(() => {
-    const unsubLb = subscribe("leaderboard:update", (payload) => {
-      if (Array.isArray(payload?.leaderboard)) {
-        setLeaderboard(payload.leaderboard);
-      }
-    });
-    const unsubStatus = subscribe("event:status", (payload) => {
-      if (payload?.status) setEventStatus(payload.status);
-    });
-    return () => {
-      unsubLb();
-      unsubStatus();
-    };
-  }, [subscribe, setLeaderboard, setEventStatus]);
+    if (liveBoard.length) setRows(liveBoard);
+    if (event?.status) setStatus(event.status);
+  }, [liveBoard, event?.status]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-white p-6 md:p-10">
-      <div className="max-w-6xl mx-auto space-y-6">
+      <div className="max-w-5xl mx-auto space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-3xl p-6">
           <div className="space-y-1">
             <div className="flex items-center gap-3">
@@ -73,8 +58,7 @@ export default function ProjectorBoard() {
               Meetup<span className="text-indigo-400">Verse</span> Live Standings
             </h1>
             <p className="text-sm text-slate-400">
-              Scan the QR code to get AI-matched with a partner and climb the
-              board!
+              Scan the QR code to get AI-matched with a partner and climb the board!
             </p>
           </div>
 
@@ -83,12 +67,8 @@ export default function ProjectorBoard() {
               <QRCodeSVG value={joinUrl} size={96} />
             </div>
             <div className="space-y-1">
-              <p className="text-xs text-slate-400 uppercase tracking-wider">
-                Join Link
-              </p>
-              <p className="text-sm font-mono font-bold text-indigo-300">
-                /join/{eventCode}
-              </p>
+              <p className="text-xs text-slate-400 uppercase tracking-wider">Join Link</p>
+              <p className="text-sm font-mono font-bold text-indigo-300">/join/{eventCode}</p>
               <Link
                 to="/leaderboard"
                 className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white pt-1"
@@ -100,25 +80,31 @@ export default function ProjectorBoard() {
           </div>
         </header>
 
-        {eventStatus !== "active" && (
+        {(status === 'frozen' || status === 'closed') && (
           <div className="p-4 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-200 text-center font-bold flex items-center justify-center gap-2">
             <Lock className="w-5 h-5" />
-            {eventStatus === "frozen"
-              ? "LEADERBOARD FROZEN — FINAL JUDGING IN PROGRESS"
-              : "EVENT CONCLUDED — FINAL STANDINGS"}
+            {status === 'frozen'
+              ? 'LEADERBOARD FROZEN — FINAL JUDGING IN PROGRESS'
+              : 'EVENT CONCLUDED — FINAL STANDINGS'}
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
-            <h2 className="text-lg font-bold flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-amber-400" />
-              Top Builders
-            </h2>
+        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
+          <h2 className="text-lg font-bold flex items-center gap-2">
+            <Trophy className="w-5 h-5 text-amber-400" />
+            Top Builders
+          </h2>
 
+          {!isAuthenticated ? (
+            <p className="text-xs text-slate-400">
+              Sign in as an attendee or organizer to stream live standings.
+            </p>
+          ) : rows.length === 0 ? (
+            <p className="text-xs text-slate-400">Waiting for first completed challenges…</p>
+          ) : (
             <div className="space-y-3">
-              {leaderboard.map((row, index) => {
-                const av = getAvatarObj(row.avatar);
+              {rows.map((row) => {
+                const av = getAvatarObj(row.userId);
                 return (
                   <div
                     key={row.userId}
@@ -126,60 +112,30 @@ export default function ProjectorBoard() {
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       <span className="w-8 text-xl font-mono font-extrabold text-indigo-400">
-                        #{index + 1}
+                        #{row.rank}
                       </span>
-                      <div
-                        className={`w-12 h-12 rounded-full ${av.bg} flex items-center justify-center text-2xl shrink-0`}
-                      >
+                      <div className={`w-12 h-12 rounded-full ${av.bg} flex items-center justify-center text-2xl shrink-0`}>
                         {av.emoji}
                       </div>
                       <div className="min-w-0">
                         <p className="text-lg font-bold truncate">{row.name}</p>
                         <p className="text-xs text-slate-400 truncate">
-                          {row.role} · {row.collegeOrCompany}
+                          {row.role} · {row.college}
                         </p>
                       </div>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <p className="text-2xl font-extrabold text-emerald-400">
-                        {row.points} XP
-                      </p>
+                      <p className="text-2xl font-extrabold text-emerald-400">{row.points} XP</p>
                       <p className="text-xs text-slate-400">
-                        {row.completedCount} solved · {row.badgesCount} badges
+                        {row.completedChallengesCount} solved · {row.connectionsCount} connections
                       </p>
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
-
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
-            <h2 className="text-lg font-bold flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-indigo-400" />
-              Live Arena Feed
-            </h2>
-
-            <div className="space-y-3">
-              {ledger.map((item) => (
-                <div
-                  key={item._id}
-                  className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1"
-                >
-                  <p className="text-xs font-semibold text-slate-200">
-                    {item.label}
-                  </p>
-                  <div className="flex justify-between text-[11px]">
-                    <span className="text-slate-500">{item.timestamp}</span>
-                    <span className="text-emerald-400 font-bold">
-                      +{item.points} XP
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

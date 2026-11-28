@@ -1,123 +1,128 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Zap, Clock, Users, Sparkles } from "lucide-react";
-import api, { USE_MOCKS } from "../services/api";
-import { useAuth } from "../context/AuthContext";
-import { MOCK_AI_MATCHES, MOCK_CHALLENGES } from "../data/mockData";
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { Clock, Lock, Sparkles, Users, Zap } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useGameState } from '../context/GameContext';
+import { useSocket } from '../hooks/useSocket';
+import * as challengeService from '../services/challengeService';
+import ChallengeFlowModal from '../components/session/ChallengeFlowModal';
 
-const CATEGORIES = [
-  "All",
-  "Code / Debug",
-  "System Design",
-  "People / Human Bingo",
-  "Product / Pitch Sprint",
-  "Trivia / Cipher Sync",
-  "Photo / IRL Proof",
-];
+const UI_FILTERS = ['All', 'Logic & puzzles', 'Tech & code', 'Icebreakers', 'Creative thinking'];
+
+const ChallengeCard = memo(function ChallengeCard({ ch, disabled, onLaunch }) {
+  return (
+    <div
+      className={`p-4 rounded-2xl border space-y-3 transition ${
+        ch.locked
+          ? 'bg-slate-900/50 border-slate-800/60 opacity-60'
+          : 'bg-slate-900 border-slate-800'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-medium">
+          {ch.uiLabel}
+        </span>
+        <span className="text-xs font-bold text-emerald-400">+{ch.basePoints} XP</span>
+      </div>
+
+      <div>
+        <h2 className="text-base font-bold">{ch.title}</h2>
+        <p className="text-xs text-slate-400 mt-1">{ch.description}</p>
+      </div>
+
+      <div className="flex items-center justify-between pt-1">
+        <div className="flex items-center gap-3 text-[11px] text-slate-400">
+          <span className="inline-flex items-center gap-1">
+            <Clock className="w-3.5 h-3.5" />
+            {Math.floor(ch.timeLimitSec / 60)}m
+          </span>
+          <span className="inline-flex items-center gap-1 capitalize">
+            <Users className="w-3.5 h-3.5" />
+            {ch.difficulty}
+          </span>
+        </div>
+
+        {ch.locked ? (
+          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 text-slate-400 text-xs font-semibold">
+            <Lock className="w-3.5 h-3.5" />
+            Level {ch.level}
+          </span>
+        ) : (
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => onLaunch(ch)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-xs font-semibold transition"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Launch
+          </button>
+        )}
+      </div>
+    </div>
+  );
+});
 
 export default function Challenges() {
-  const navigate = useNavigate();
-  const { user, eventCode, eventStatus, setSessions, setOpenInvites } = useAuth();
-  const [activeCat, setActiveCat] = useState("All");
-  const [creatingId, setCreatingId] = useState(null);
+  const { eventCode } = useAuth();
+  const { event, activeSession } = useGameState();
+  const [challenges, setChallenges] = useState([]);
+  const [myLevel, setMyLevel] = useState(1);
+  const [activeCat, setActiveCat] = useState('All');
+  const [loading, setLoading] = useState(true);
+  const [selectedChallenge, setSelectedChallenge] = useState(null);
 
-  const visibleChallenges =
-    activeCat === "All"
-      ? MOCK_CHALLENGES
-      : MOCK_CHALLENGES.filter((c) => c.category === activeCat);
-
-  const handleStartSession = async (challenge) => {
-    if (eventStatus === "closed") return;
-    setCreatingId(challenge._id);
-
-    if (USE_MOCKS) {
-      const sessionId = `sess_${Date.now()}`;
-      const pin = String(Math.floor(1000 + Math.random() * 9000));
-      const partner =
-        MOCK_AI_MATCHES[Math.floor(Math.random() * MOCK_AI_MATCHES.length)];
-
-      setSessions((prev) => ({
-        ...prev,
-        [sessionId]: {
-          _id: sessionId,
-          status: "OPEN",
-          challenge,
-          playerA: {
-            _id: user?._id || "u_mock_1",
-            name: user?.name || "You",
-            role: user?.role || "Frontend",
-            avatar: user?.avatar || "av1",
-            appearanceHint: user?.appearanceHint || "Near main stage",
-          },
-          playerB: partner,
-          handshakePin: pin,
-          joinDeadline: Date.now() + 180000,
-          puzzleDeadline: null,
-          activePerspective: "A",
-          hintsRevealed: 0,
-          selectedOption: null,
-          photoCaption: "",
-        },
-      }));
-
-      setOpenInvites((prev) => [
-        {
-          _id: `inv_${Date.now()}`,
-          challengeId: challenge._id,
-          challengeTitle: challenge.title,
-          category: challenge.category,
-          points: challenge.points,
-          fromUser: {
-            _id: user?._id || "u_mock_1",
-            name: user?.name || "You",
-            role: user?.role || "Frontend",
-            avatar: user?.avatar || "av1",
-            appearanceHint: user?.appearanceHint || "Near main stage",
-          },
-          createdAt: new Date().toISOString(),
-        },
-        ...prev,
-      ]);
-
-      setCreatingId(null);
-      navigate(`/session/${sessionId}`);
-      return;
-    }
-
+  const loadChallenges = useCallback(async () => {
     try {
-      const { data } = await api.post(`/events/${eventCode}/invites`, {
-        challengeId: challenge._id,
-        openToAll: true,
-      });
-      navigate(`/session/${data.session._id}`);
+      const data = await challengeService.listChallenges(eventCode);
+      setChallenges(data.challenges || []);
+      setMyLevel(data.myLevel || 1);
+    } catch {
+      // Handled gracefully
     } finally {
-      setCreatingId(null);
+      setLoading(false);
     }
-  };
+  }, [eventCode]);
+
+  useSocket({ onPoll: loadChallenges });
+
+  useEffect(() => {
+    loadChallenges();
+  }, [loadChallenges]);
+
+  const visibleChallenges = useMemo(
+    () => (activeCat === 'All' ? challenges : challenges.filter((c) => c.uiLabel === activeCat)),
+    [challenges, activeCat],
+  );
+
+  const disabled = event?.status === 'closed' || Boolean(activeSession);
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-lg font-bold flex items-center gap-2">
-          <Zap className="w-5 h-5 text-indigo-400" />
-          6-Category Pair Challenge Catalog
-        </h1>
-        <p className="text-xs text-slate-400 mt-0.5">
-          Every challenge splits critical clues between Player A and Player B.
-          Meet in person to unlock the arena!
-        </p>
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-bold flex items-center gap-2">
+            <Zap className="w-5 h-5 text-indigo-400" />
+            Pair Challenge Catalog
+          </h1>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Meet in person to exchange handshake codes and unlock split clues.
+          </p>
+        </div>
+        <span className="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono text-indigo-300 shrink-0">
+          Lv {myLevel}
+        </span>
       </div>
 
       <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-        {CATEGORIES.map((cat) => (
+        {UI_FILTERS.map((cat) => (
           <button
             type="button"
             key={cat}
             onClick={() => setActiveCat(cat)}
             className={`px-3 py-1.5 rounded-full text-xs whitespace-nowrap border transition ${
               activeCat === cat
-                ? "bg-indigo-600 border-indigo-400 text-white font-semibold"
-                : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                ? 'bg-indigo-600 border-indigo-400 text-white font-semibold'
+                : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700'
             }`}
           >
             {cat}
@@ -125,53 +130,32 @@ export default function Challenges() {
         ))}
       </div>
 
-      <div className="space-y-3">
-        {visibleChallenges.map((ch) => (
-          <div
-            key={ch._id}
-            className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-medium">
-                {ch.category}
-              </span>
-              <span className="text-xs font-bold text-emerald-400">
-                +{ch.points} XP
-              </span>
-            </div>
+      {loading ? (
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-32 rounded-2xl bg-slate-900 border border-slate-800 animate-pulse" />
+          ))}
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {visibleChallenges.map((ch) => (
+            <ChallengeCard
+              key={ch.challengeId}
+              ch={ch}
+              disabled={disabled}
+              onLaunch={setSelectedChallenge}
+            />
+          ))}
+        </div>
+      )}
 
-            <div>
-              <h2 className="text-base font-bold">{ch.title}</h2>
-              <p className="text-xs text-slate-400 mt-1">{ch.summary}</p>
-            </div>
-
-            <div className="flex items-center justify-between pt-1">
-              <div className="flex items-center gap-3 text-[11px] text-slate-400">
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" />
-                  {Math.floor(ch.durationSec / 60)}m timer
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5" />
-                  2-Player Split Clue
-                </span>
-              </div>
-
-              <button
-                type="button"
-                disabled={
-                  creatingId === ch._id || eventStatus === "closed"
-                }
-                onClick={() => handleStartSession(ch)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-xs font-semibold transition"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                {creatingId === ch._id ? "Opening..." : "Launch Lobby"}
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
+      {selectedChallenge && (
+        <ChallengeFlowModal
+          eventCode={eventCode}
+          challenge={selectedChallenge}
+          onClose={() => setSelectedChallenge(null)}
+        />
+      )}
     </div>
   );
 }
